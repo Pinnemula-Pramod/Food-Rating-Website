@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Food Rating Result</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f8f9fa;
+      margin: 0;
+      padding: 20px;
+    }
+    .result-container {
+      max-width: 700px;
+      margin: auto;
+      background-color: white;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.08);
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    .rating-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      color: white;
+      font-weight: bold;
+    }
+    .Excellent { background-color: #28a745; }
+    .Good { background-color: #17a2b8; }
+    .Moderate { background-color: #ffc107; }
+    .Unhealthy { background-color: #dc3545; }
+    ul {
+      list-style-type: none;
+      padding: 0;
+    }
+    li {
+      margin-bottom: 15px;
+      padding: 10px;
+      border-left: 5px solid #ccc;
+      background: #f1f1f1;
+      border-radius: 6px;
+    }
+    .positive { border-color: #28a745; }
+    .neutral { border-color: #6c757d; }
+    .negative { border-color: #dc3545; }
+    .warning {
+      background: #ffd9d9;
+      color: #d9534f;
+      padding: 10px;
+      border: 1px solid #d9534f;
+      border-radius: 6px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="result-container">
+    <h1>🍽️ Food Product Rating</h1>
+
+    {% if warning %}
+      <div class="warning">
+        {{ warning }}
+      </div>
+    {% endif %}
+
+    <h2>
+      Rating:
+      <span class="rating-badge {{ food_rating }}">{{ food_rating }}
+        {% if food_rating == 'Excellent' %} 🌟
+        {% elif food_rating == 'Good' %} 👍
+        {% elif food_rating == 'Moderate' %} 😐
+        {% else %} ⚠️
+        {% endif %}
+      </span>
+    </h2>
+
+    <h3>Total Score: {{ total_score }}</h3>
+    <p><strong>Total Ingredients Evaluated:</strong> {{ responses | length }}</p>
+
+    <ul>
+      {% for response in responses %}
+        <li class="
+          {% if response.score >= 5 %} positive
+          {% elif response.score <= -5 %} negative
+          {% else %} neutral
+          {% endif %}
+        ">
+          <strong>{{ response.ingredient }}</strong><br>
+          Score: {{ response.score }}
+          {% if response.score >= 5 %} 🥦
+          {% elif response.score <= -5 %} ❌
+          {% else %} 🤔
+          {% endif %}<br>
+          <em>Reason:</em> {{ response.reason }}
+        </li>
+      {% endfor %}
+    </ul>
+
+  </div>
+
+</body>
+</html>

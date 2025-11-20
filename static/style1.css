@@ -1,0 +1,56 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f4f4f4;
+    padding: 40px;
+  }
+  
+  .result-container {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 700px;
+    margin: auto;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+  }
+  
+  .rating-stars {
+    font-size: 30px;
+    margin-bottom: 20px;
+    color: #FFD700;
+  }
+  
+  .star {
+    margin-right: 5px;
+  }
+  
+  .star.filled {
+    color: #FFD700;
+  }
+  
+  .risk-section, .healthy-section {
+    margin-top: 30px;
+  }
+  
+  .risk-item {
+    color: #d9534f;
+  }
+  
+  .healthy-item {
+    color: #5cb85c;
+  }
+  
+  a {
+    text-decoration: none;
+    font-weight: bold;
+    color: #0275d8;
+  }
+  
+  .scan-again {
+    display: inline-block;
+    margin-top: 40px;
+    padding: 10px 15px;
+    background: #4CAF50;
+    color: white;
+    border-radius: 8px;
+  }
+  

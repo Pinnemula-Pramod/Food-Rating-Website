@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Food Rating Website</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="shortcut icon" href="{{ url_for('static', filename='Untitled.jpeg') }}" type="image/x-icon" />
+  </head>
+
+  <body>
+    <nav class="navigation">
+      <div class="logo">
+        <img src="{{ url_for('static', filename='Untitled.jpeg') }}" alt="Logo" class="logo-img" />
+        <p class="logo-desc">Food Rating</p>
+      </div>
+      <ul class="list">
+        <li class="list-item"><a href="{{ url_for('main_function') }}">Home</a></li>
+        <li class="list-item"><a href="#">Help</a></li>
+        <li class="list-item"><a href="#">About Us</a></li>
+      </ul>
+    </nav>
+
+    <div class="main">
+      <form action="{{ url_for('main_function') }}" method="POST" enctype="multipart/form-data">
+        <div class="file-upload">
+          <input type="text" class="file-name" id="fileName" placeholder="No file chosen" readonly />
+          <label for="fileInput" class="file-label">Upload</label>
+          <input type="file" name="image" id="fileInput" onchange="updateFileName()" required />
+        </div>
+        <div>
+          <button type="submit" class="Submit">Submit</button>
+        </div>
+      </form>
+    </div>
+
+
+    <script>
+      function updateFileName() {
+        const input = document.getElementById("fileInput");
+        const fileName = document.getElementById("fileName");
+        fileName.value = input.files.length > 0 ? input.files[0].name : "";
+      }
+    </script>
+  </body>
+</html>

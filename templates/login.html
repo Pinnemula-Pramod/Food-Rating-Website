@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login/Sign-up</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+</head>
+<body>
+    <div class="box">
+        <div class="logo">
+            <img src="{{ url_for('static', filename='Untitled.jpeg') }}" alt="Logo" class="logo-img" />
+
+            <span>Food Rating</span>
+        </div>
+        <form class="form">
+        <label for="Uname">UserName</label><br><br>
+        <input type="text" id="Uname"name="Uname" placeholder="">
+        <br><br>
+        <label for="pass">Password</label><br><br>
+        <input type="password" name="pass" id="pass">
+        <br><br>
+        <button class="login">Sign In</button>
+        <br>
+        <div class="help">
+            <a href="#forgot">Forgot Password?</a>
+            <a href="#sign up">Sign Up</a>
+        </div>
+    </div>
+    <script>
+        let uname = document.querySelector("#Uname");
+let pass = document.querySelector("#pass");
+let btn = document.querySelector(".login");
+// removes existing message
+
+btn.addEventListener("click",function(event){
+    event.preventDefault();
+    let oldMessage = document.querySelector(".form p");
+    if (oldMessage) oldMessage.remove();  
+    let name = uname.value;
+    let pas = pass.value;
+    let form = document.querySelector(".form");
+    let p = document.createElement("p");
+    if((name == "Abhinav" )&& (pas == "Abhi@546871")){
+        p.innerText = "Login Successful";
+        p.style.color = "green";
+        setTimeout(() => {
+            window.location.href = "http://127.0.0.1:5000/home";  // or "/" if using Flask
+        }, 1000);
+    }
+    else{
+        p.innerText = "Login Unsuccessful";
+        p.style.color = "red";
+    }
+    form.appendChild(p);
+});
+    </script>
+</body>
+</html>
